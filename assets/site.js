@@ -61,6 +61,15 @@
       </article>`;
   }
 
+  function filmStripItem(film, i) {
+    return `
+      <a class="film-strip-item" href="${link(`/films/${film.slug}/`)}" style="--i:${i}">
+        <span>${String(i + 1).padStart(2, "0")}</span>
+        <strong>${film.title}</strong>
+        <em>${film.year}</em>
+      </a>`;
+  }
+
   function indexRow(film) {
     return `
       <a class="index-row" href="${link(`/films/${film.slug}/`)}">
@@ -157,11 +166,19 @@
   function films() {
     return `
       ${header()}
-      <main class="page-main">
-        <section class="page-intro reveal">
-          <p class="mono">Filmography</p>
-          <h1>Films as works, not showreel items.</h1>
-          <p>Five projects across hybrid documentary, speculative fiction, collaboration and research-led moving image practice.</p>
+      <main>
+        <section class="archive-hero reveal">
+          <div class="archive-statement">
+            <p class="mono">Filmography</p>
+            <h1>Films as works.</h1>
+            <p>Five projects across hybrid documentary, speculative fiction, collaboration and research-led moving image practice.</p>
+          </div>
+          <div class="archive-visuals" aria-label="Selected film stills">
+            ${site.films.slice(0, 3).map((film, i) => `<a href="${link(`/films/${film.slug}/`)}">${img(film.image, film.imageAlt)}<span>${film.title}</span></a>`).join("")}
+          </div>
+          <nav class="film-strip" aria-label="Film index">
+            ${site.films.map(filmStripItem).join("")}
+          </nav>
         </section>
         <section class="works section-pad">
           <div class="films-grid all-films">${site.films.map(filmCard).join("")}</div>
