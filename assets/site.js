@@ -1,9 +1,8 @@
 (function () {
   const site = window.MAROUAN_SITE;
-  const path = window.location.pathname;
-  const root = path.includes("/films/") && !path.endsWith("/films/") ? "../../" : path === "/" ? "" : "../";
   const page = document.body.dataset.page || "home";
   const filmSlug = document.body.dataset.film;
+  const root = page === "home" ? "" : page === "film" ? "../../" : "../";
   const $ = (selector) => document.querySelector(selector);
 
   function link(href) {
@@ -12,7 +11,7 @@
   }
 
   function nav() {
-    const current = "/" + path.split("/").filter(Boolean)[0];
+    const current = page === "film" ? "/films" : page === "home" ? "/" : `/${page}`;
     return `
       <a class="brand" href="${link("/")}">
         <span>${site.director.name}</span>
