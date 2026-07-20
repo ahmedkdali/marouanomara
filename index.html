@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="The Long Take, a cinematic homepage direction for filmmaker Marouan Omara.">
+  <meta property="og:image" content="current-assets/images/13268069_1069568586415929_7276671935467902275_o__1655564152cf.jpg">
   <title>The Long Take | Marouan Omara</title>
+  <link rel="preload" as="image" href="current-assets/images/13268069_1069568586415929_7276671935467902275_o__1655564152cf.jpg">
   <link rel="stylesheet" href="assets/design-system.css">
   <style>
     .shell { width:min(var(--mo-content-max),100%); margin:auto; }
@@ -14,19 +16,26 @@
     .links { display:flex; gap:24px; font-size:13px; }
     .contact { justify-self:end; font-size:13px; border-bottom:1px solid currentColor; padding-bottom:3px; }
     .hero { position:relative; min-height:100dvh; display:flex; align-items:flex-end; padding:100px var(--mo-page-pad) var(--mo-page-pad); overflow:hidden; }
-    .hero-media { position:absolute; inset:0; background:url("assets/marouan-cinematic-triptych.png") center/cover no-repeat; transform:scale(1.025); animation:inhale var(--mo-duration-ambient) var(--mo-ease-scene) both; }
-    .hero-media::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(6,11,12,.62) 0%,transparent 45%),linear-gradient(0deg,rgba(6,11,12,.74),transparent 52%); }
+    .hero-media { position:absolute; inset:0; background:url("current-assets/images/13268069_1069568586415929_7276671935467902275_o__1655564152cf.jpg") 58% 42%/cover no-repeat; transform:scale(1.025); animation:inhale var(--mo-duration-ambient) var(--mo-ease-scene) both; }
+    .hero-media::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(6,11,12,.66) 0%,rgba(6,11,12,.12) 58%,rgba(6,11,12,.26)),linear-gradient(0deg,rgba(6,11,12,.78),transparent 58%); }
     .hero-copy { position:relative; z-index:2; display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,32vw); gap:clamp(30px,8vw,140px); width:100%; align-items:end; }
     h1 { margin:0; max-width:7.8ch; font-size:var(--mo-type-hero); line-height:var(--mo-leading-hero); letter-spacing:var(--mo-tracking-hero); font-weight:var(--mo-font-weight-medium); }
     .intro { margin:0 0 7px; max-width:35ch; color:rgba(238,240,233,.82); font-size:var(--mo-type-intro); line-height:var(--mo-leading-body); }
     .story { display:grid; grid-template-columns:minmax(0,58%) minmax(0,42%); }
     .stage { position:sticky; top:0; height:100dvh; overflow:hidden; background:#081011; }
-    .stage-image { position:absolute; inset:0; background-image:url("assets/marouan-cinematic-triptych.png"); background-repeat:no-repeat; background-size:300% 100%; background-position:0 center; transition:background-position var(--mo-duration-scene) var(--mo-ease-out), transform var(--mo-duration-scene) var(--mo-ease-out), filter var(--mo-duration-reveal) ease; }
-    .stage-image::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent 55%,rgba(8,16,17,.32)); }
+    .stage-image { position:absolute; inset:0; overflow:hidden; }
+    .stage-image::after { content:""; position:absolute; z-index:2; inset:0; background:linear-gradient(90deg,transparent 48%,rgba(8,16,17,.36)),linear-gradient(0deg,rgba(8,16,17,.32),transparent 42%); }
+    .stage-frame { position:absolute; inset:-2%; opacity:0; background-repeat:no-repeat; background-size:cover; background-position:center; transform:scale(1.045); transition:opacity var(--mo-duration-reveal) var(--mo-ease-out),transform var(--mo-duration-scene) var(--mo-ease-scene); }
+    .stage-frame.is-active { opacity:1; transform:scale(1); }
+    .frame-missing { background-image:url("current-assets/images/Doreen-Schwarz__bb392afdffc0.webp"); background-position:center 42%; }
+    .frame-dreamaway { background-image:url("current-assets/images/Dreamaway01__7e9e4d64166e.jpg"); background-position:center; }
+    .frame-crop { background-image:url("current-assets/images/image-asset__bbe3f5dec617.jpeg"); background-position:center; }
+    .frame-one-plus-one { background-image:url("current-assets/images/image-asset__5f49eaecf4a5.png"); background-position:62% center; }
     .stage-mark { position:absolute; left:var(--mo-page-pad); bottom:var(--mo-page-pad); display:flex; gap:10px; align-items:center; font-size:12px; color:rgba(238,240,233,.72); }
     .stage-mark::before { content:""; width:32px; height:1px; background:var(--signal); }
     .chapters { border-left:1px solid var(--line); }
     .chapter { min-height:100dvh; padding:clamp(100px,14vh,160px) var(--mo-page-pad) clamp(70px,10vh,120px); display:flex; flex-direction:column; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .chapter-media { display:none; }
     .chapter.current { background:#16201f; }
     .kicker { margin:0; color:var(--signal); font-size:12px; letter-spacing:.1em; text-transform:uppercase; }
     h2 { margin:22px 0 0; max-width:9ch; font-size:var(--mo-type-display); line-height:var(--mo-leading-display); letter-spacing:var(--mo-tracking-display); font-weight:var(--mo-font-weight-medium); }
@@ -52,13 +61,17 @@
       .hero-copy { grid-template-columns:1fr; gap:30px; }
       h1 { font-size:clamp(54px,18vw,90px); }
       .story { display:block; }
-      .stage { position:relative; height:62dvh; min-height:480px; }
+      .stage { display:none; }
       .chapters { border-left:0; }
       .chapter { min-height:auto; padding-block:80px; gap:100px; }
+      .chapter-media { position:relative; display:block; width:100%; aspect-ratio:16/10; margin-bottom:-42px; background-repeat:no-repeat; background-size:cover; background-position:center; }
+      .chapter-media[data-credit]::after { content:attr(data-credit); position:absolute; right:10px; bottom:8px; color:rgba(238,240,233,.72); font-size:10px; }
+      .chapter-media.frame-missing { background-position:center 34%; }
+      .chapter-media.frame-one-plus-one { background-position:62% center; }
       .depth-grid { grid-template-columns:1fr; gap:70px; }
       .footer-row { gap:30px; flex-direction:column; align-items:flex-start; }
     }
-    @media (prefers-reduced-motion:reduce) { html{scroll-behavior:auto}.hero-media{animation:none}.stage-image,.arrow-link{transition:none} }
+    @media (prefers-reduced-motion:reduce) { html{scroll-behavior:auto}.hero-media{animation:none}.stage-frame,.arrow-link{transition:none} }
   </style>
 </head>
 <body>
@@ -77,21 +90,33 @@
     </section>
 
     <section class="story" id="films">
-      <div class="stage" aria-hidden="true"><div class="stage-image"></div><div class="stage-mark">A continuous passage through the work</div></div>
+      <div class="stage" aria-hidden="true">
+        <div class="stage-image">
+          <div class="stage-frame frame-missing is-active"></div>
+          <div class="stage-frame frame-dreamaway"></div>
+          <div class="stage-frame frame-crop"></div>
+          <div class="stage-frame frame-one-plus-one"></div>
+        </div>
+        <div class="stage-mark">Photograph: Doreen Schwarz</div>
+      </div>
       <div class="chapters">
-        <article class="chapter current" data-frame="2">
+        <article class="chapter current" data-frame="0">
+          <div class="chapter-media frame-missing" data-credit="Photograph: Doreen Schwarz" aria-hidden="true"></div>
           <div><p class="kicker">In development</p><h2>The Missing Planet</h2></div>
           <div class="chapter-bottom"><div class="meta">Feature documentary</div><p>A speculative search for a world that cannot be observed, where landscape, evidence, and imagination begin to overlap.</p><a class="arrow-link" href="#">Enter the project <span aria-hidden="true">→</span></a></div>
         </article>
-        <article class="chapter" data-frame="0">
+        <article class="chapter" data-frame="1">
+          <div class="chapter-media frame-dreamaway" aria-hidden="true"></div>
           <div><div class="meta">2018&nbsp;&nbsp; 86 min</div><h2>DREAMAWAY</h2></div>
           <div class="chapter-bottom"><p>Young Egyptians working in Sharm El Sheikh move through a resort suspended between tourism, political change, and private aspiration.</p><a class="arrow-link" href="#">View film <span aria-hidden="true">→</span></a></div>
         </article>
-        <article class="chapter" data-frame="1">
+        <article class="chapter" data-frame="2">
+          <div class="chapter-media frame-crop" aria-hidden="true"></div>
           <div><div class="meta">2012&nbsp;&nbsp; 47 min</div><h2>Crop</h2></div>
           <div class="chapter-bottom"><p>The Egyptian revolution is seen from a hospital room through the account of a photojournalist unable to enter the street.</p><a class="arrow-link" href="#">View film <span aria-hidden="true">→</span></a></div>
         </article>
-        <article class="chapter" data-frame="2">
+        <article class="chapter" data-frame="3">
+          <div class="chapter-media frame-one-plus-one" aria-hidden="true"></div>
           <div><div class="meta">2024&nbsp;&nbsp; 15 min</div><h2>One Plus One Makes a Pharaoh's Chocolate Cake</h2></div>
           <div class="chapter-bottom"><p>Aly Sobhy crosses Cairo as chance, superstition, performance, and everyday observation become difficult to separate.</p><a class="arrow-link" href="#">View film <span aria-hidden="true">→</span></a></div>
         </article>
@@ -109,14 +134,20 @@
   </main>
   <footer id="about"><p class="footer-name">مروان عمارة</p><div class="footer-row"><p>Filmmaker, researcher, educator</p><p><a href="#">Biography</a>&nbsp;&nbsp; <a href="#">CV</a>&nbsp;&nbsp; <a href="#">Press kit</a>&nbsp;&nbsp; <a href="mailto:studio@marouanomara.com">Email</a></p></div></footer>
   <script>
-    const stage = document.querySelector('.stage-image');
-    const frames = ['0% center','50% center','100% center'];
+    const frames = document.querySelectorAll('.stage-frame');
+    const chapters = document.querySelectorAll('.chapter');
+    const stageMark = document.querySelector('.stage-mark');
+    const stageNotes = ['Photograph: Doreen Schwarz', 'DREAMAWAY, film still', 'Crop, film still', "One Plus One Makes a Pharaoh's Chocolate Cake, source frame"];
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) stage.style.backgroundPosition = frames[Number(entry.target.dataset.frame)];
+        if (!entry.isIntersecting) return;
+        const activeFrame = Number(entry.target.dataset.frame);
+        frames.forEach((frame, index) => frame.classList.toggle('is-active', index === activeFrame));
+        chapters.forEach((chapter) => chapter.classList.toggle('is-active', chapter === entry.target));
+        stageMark.textContent = stageNotes[activeFrame];
       });
     }, { threshold: 0.55 });
-    document.querySelectorAll('.chapter').forEach((chapter) => observer.observe(chapter));
+    chapters.forEach((chapter) => observer.observe(chapter));
   </script>
 </body>
 </html>
