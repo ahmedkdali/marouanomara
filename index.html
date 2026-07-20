@@ -12,7 +12,7 @@
     .shell { width:min(var(--mo-content-max),100%); margin:auto; }
     .skip-link { position:fixed; z-index:calc(var(--mo-layer-overlay) + 1); inset:12px auto auto 12px; padding:10px 14px; background:var(--mo-surface-reading); color:var(--mo-text-on-reading); transform:translateY(-150%); transition:transform var(--mo-duration-ui) var(--mo-ease-out); }
     .skip-link:focus { transform:translateY(0); }
-    .nav { position:fixed; inset:0 0 auto; z-index:var(--mo-layer-nav); height:var(--mo-nav-height); display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:0 var(--mo-page-pad); color:var(--ink); background:linear-gradient(180deg,rgba(8,16,17,.82),rgba(8,16,17,.42)); border-bottom:1px solid rgba(238,240,233,.08); }
+    .nav { position:fixed; inset:0 0 auto; z-index:var(--mo-layer-nav); height:var(--mo-nav-height); display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:0 var(--mo-page-pad); color:var(--ink); text-shadow:0 1px 8px rgba(8,16,17,.72); }
     .brand { font-size:13px; font-weight:600; letter-spacing:.02em; white-space:nowrap; }
     .brand span { margin-inline-start:8px; font-family:var(--mo-font-arabic); font-weight:400; }
     .links { display:flex; gap:24px; font-size:13px; }
