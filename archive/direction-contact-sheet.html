@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Living Contact Sheet, a light cinematic homepage direction for Marouan Omara.">
+  <title>The Living Contact Sheet | Marouan Omara</title>
+  <style>
+    :root { --paper:#e8ebea; --ink:#141918; --muted:#596461; --line:#b9c1bf; --accent:#265cc7; --pad:clamp(18px,3.2vw,52px); }
+    * { box-sizing:border-box; }
+    html { background:var(--paper); color:var(--ink); scroll-behavior:smooth; }
+    body { margin:0; font-family:"Suisse International","Helvetica Neue",Arial,sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    button { color:inherit; font:inherit; }
+    .nav { position:relative; height:76px; padding:0 var(--pad); display:grid; grid-template-columns:1.4fr 1fr auto; align-items:center; border-bottom:1px solid var(--line); }
+    .brand { font-size:13px; font-weight:650; }
+    .brand span { font-family:Tahoma,Arial,sans-serif; margin-inline-start:10px; font-weight:400; }
+    .nav-links { display:flex; gap:28px; font-size:13px; }
+    .lang { padding:7px 0; border:0; border-bottom:1px solid var(--ink); background:transparent; cursor:pointer; }
+    .hero { min-height:calc(100dvh - 76px); padding:var(--pad); display:grid; grid-template-columns:minmax(250px,1.1fr) minmax(0,2.2fr); gap:clamp(32px,7vw,120px); align-items:stretch; }
+    .hero-copy { display:flex; flex-direction:column; justify-content:space-between; padding-top:3vh; }
+    h1 { margin:0; font-size:clamp(50px,7vw,116px); line-height:.82; letter-spacing:-.075em; font-weight:570; }
+    h1 span { display:block; margin-top:22px; font-family:Tahoma,Arial,sans-serif; font-size:.66em; letter-spacing:-.045em; direction:rtl; text-align:left; }
+    .hero-intro { max-width:31ch; margin:30px 0 0; color:var(--muted); font-size:16px; line-height:1.5; }
+    .hero-aside { color:var(--muted); font-size:12px; line-height:1.5; }
+    .contact-grid { display:grid; grid-template-columns:1.45fr .75fr 1.1fr; grid-template-rows:1fr .72fr 1fr; gap:7px; min-height:680px; }
+    .frame { position:relative; display:block; width:100%; min-height:120px; border:0; padding:0; overflow:hidden; background-color:#26302e; background-image:url("assets/marouan-film-atlas.png"); background-size:300% 200%; cursor:pointer; isolation:isolate; }
+    .frame::after { content:attr(data-title); position:absolute; left:12px; bottom:10px; z-index:2; padding:5px 7px; color:#f4f5f0; background:rgba(10,14,13,.78); font-size:11px; opacity:0; transform:translateY(5px); transition:.3s ease; }
+    .frame:hover::after,.frame:focus-visible::after { opacity:1; transform:none; }
+    .frame:hover,.frame:focus-visible { outline:3px solid var(--accent); outline-offset:-3px; z-index:2; }
+    .a { grid-row:1 / 3; background-position:0 0; }
+    .b { background-position:50% 0; }
+    .c { grid-row:1 / 3; background-position:100% 0; }
+    .d { background-position:0 100%; }
+    .e { grid-column:2 / 4; background-position:50% 100%; }
+    .f { background-position:100% 100%; }
+    .g { background-position:50% 0; }
+    .current { min-height:100dvh; padding:clamp(90px,12vw,180px) var(--pad); display:grid; grid-template-columns:minmax(0,1.6fr) minmax(270px,.7fr); gap:clamp(40px,8vw,140px); align-items:center; border-top:1px solid var(--line); }
+    .current-image { aspect-ratio:16/10; background:url("assets/marouan-film-atlas.png") 100% 100% / 300% 200% no-repeat; }
+    .eyebrow { color:var(--accent); font-size:12px; letter-spacing:.1em; text-transform:uppercase; }
+    h2 { margin:18px 0 28px; font-size:clamp(48px,7vw,112px); line-height:.87; letter-spacing:-.07em; font-weight:560; }
+    .current p { max-width:34ch; color:var(--muted); font-size:17px; line-height:1.6; }
+    .link { display:inline-block; margin-top:36px; padding:11px 0 7px; border-bottom:2px solid var(--accent); font-size:14px; }
+    .films { padding:clamp(90px,10vw,150px) var(--pad); border-top:1px solid var(--line); }
+    .films > h2 { max-width:8ch; margin-bottom:clamp(70px,10vw,150px); }
+    .film { display:grid; align-items:end; gap:clamp(24px,5vw,80px); margin-bottom:clamp(90px,13vw,190px); }
+    .film:last-child { margin-bottom:0; }
+    .film-one { grid-template-columns:1.8fr .6fr; }
+    .film-two { grid-template-columns:.7fr 1.2fr; }
+    .film-three { grid-template-columns:1fr 1.6fr; }
+    .film-visual { min-height:340px; background-image:url("assets/marouan-film-atlas.png"); background-size:300% 200%; background-repeat:no-repeat; }
+    .film-one .film-visual { aspect-ratio:16/8; background-position:0 0; }
+    .film-two .film-visual { aspect-ratio:4/5; background-position:0 100%; grid-column:1; grid-row:1; }
+    .film-two .film-copy { grid-column:2; }
+    .film-three .film-visual { aspect-ratio:16/11; background-position:100% 0; grid-column:2; }
+    .film-copy h3 { margin:8px 0 18px; font-size:clamp(32px,4.5vw,74px); line-height:.94; letter-spacing:-.055em; font-weight:550; }
+    .film-copy p { margin:0; max-width:34ch; color:var(--muted); line-height:1.55; }
+    .film-meta { font-size:12px; color:var(--accent); }
+    .connections { padding:clamp(90px,12vw,180px) var(--pad); background:#d7dcd9; }
+    .connections h2 { max-width:10ch; }
+    .connection-grid { margin-top:100px; display:grid; grid-template-columns:1.3fr .8fr .9fr; gap:clamp(30px,6vw,100px); align-items:start; }
+    .connection-intro { margin:0; max-width:27ch; font-size:clamp(23px,3vw,44px); line-height:1.18; letter-spacing:-.03em; }
+    .connection h3 { margin:0 0 18px; font-size:15px; }
+    .connection p { color:var(--muted); line-height:1.55; }
+    .about { padding:clamp(100px,14vw,220px) var(--pad) 50px; display:grid; grid-template-columns:1fr 1.3fr; gap:clamp(50px,9vw,160px); border-top:1px solid var(--line); }
+    .portrait { aspect-ratio:4/5; background:url("assets/marouan-film-atlas.png") 100% 0 / 300% 200% no-repeat; }
+    .about-copy { display:flex; flex-direction:column; justify-content:space-between; }
+    .about-copy p { margin:0; max-width:29ch; font-size:clamp(28px,4vw,60px); line-height:1.11; letter-spacing:-.04em; }
+    .resources { display:flex; flex-wrap:wrap; gap:20px 30px; margin-top:80px; font-size:14px; }
+    .resources a { border-bottom:1px solid var(--accent); padding-bottom:5px; }
+    footer { padding:22px var(--pad); border-top:1px solid var(--line); display:flex; justify-content:space-between; color:var(--muted); font-size:12px; }
+    @media (max-width:780px) {
+      .nav { height:64px; grid-template-columns:1fr auto; }
+      .nav-links { display:none; }
+      .hero { min-height:auto; grid-template-columns:1fr; }
+      .hero-copy { min-height:48dvh; }
+      .contact-grid { min-height:72dvh; grid-template-columns:1.2fr .8fr; grid-template-rows:repeat(4,1fr); }
+      .a { grid-row:1/3; }.c { grid-row:2/4; }.e { grid-column:1/3; }.g { display:none; }
+      .current,.film,.film-one,.film-two,.film-three,.about { grid-template-columns:minmax(0,1fr); }
+      .film-visual { min-height:0; width:100%; }
+      .film-copy { min-width:0; }
+      .film-copy h3 { overflow-wrap:anywhere; }
+      .film-two .film-visual,.film-two .film-copy,.film-three .film-visual { grid-column:1; grid-row:auto; }
+      .film-three .film-copy { grid-row:2; }
+      .connection-grid { grid-template-columns:1fr; gap:60px; margin-top:70px; }
+      footer { flex-direction:column; gap:10px; }
+    }
+    @media (prefers-reduced-motion:reduce) { html{scroll-behavior:auto}.frame::after{transition:none} }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top">MAROUAN OMARA <span lang="ar" dir="rtl">مروان عمارة</span></a>
+    <nav class="nav-links" aria-label="Primary navigation"><a href="#films">Films</a><a href="#connections">Research</a><a href="#about">About</a><a href="mailto:studio@marouanomara.com">Contact</a></nav>
+    <button class="lang" type="button" aria-label="Switch language">AR</button>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><div><h1>MAROUAN<br>OMARA <span lang="ar" dir="rtl">مروان عمارة</span></h1><p class="hero-intro">Films that move between observed life, performed reality, and the political spaces surrounding both.</p></div><p class="hero-aside">Egyptian filmmaker and educator<br>Documentary, fiction, research</p></div>
+      <div class="contact-grid" aria-label="Selected moving-image fragments">
+        <button class="frame a" data-title="DREAMAWAY" aria-label="DREAMAWAY"></button><button class="frame b" data-title="Crop" aria-label="Crop"></button><button class="frame c" data-title="One Plus One Makes a Pharaoh's Chocolate Cake" aria-label="One Plus One Makes a Pharaoh's Chocolate Cake"></button><button class="frame d" data-title="Crop" aria-label="Crop"></button><button class="frame e" data-title="Azziara" aria-label="Azziara"></button><button class="frame f" data-title="The Missing Planet" aria-label="The Missing Planet"></button><button class="frame g" data-title="Research image" aria-label="Research image"></button>
+      </div>
+    </section>
+
+    <section class="current">
+      <div class="current-image" role="img" aria-label="Impossible desert landscape beneath a pale celestial body"></div>
+      <div><div class="eyebrow">In development</div><h2>The Missing Planet</h2><p>A feature documentary exploring an impossible planet through imagined landscapes, astronomical absence, and speculative documentary language.</p><a class="link" href="#">Enter project</a></div>
+    </section>
+
+    <section class="films" id="films">
+      <h2>Films, each with its own field of view.</h2>
+      <article class="film film-one"><div class="film-visual" role="img" aria-label="Empty resort corridor at blue hour"></div><div class="film-copy"><div class="film-meta">2018, 86 min</div><h3>DREAMAWAY</h3><p>Youth, tourism, and aspiration in a resort environment transformed by political and economic change.</p><a class="link" href="#">View film</a></div></article>
+      <article class="film film-two"><div class="film-copy"><div class="film-meta">2012, 47 min</div><h3>Crop</h3><p>A revolution observed from the restricted vantage point of a hospital room.</p><a class="link" href="#">View film</a></div><div class="film-visual" role="img" aria-label="Cairo seen from a hospital window"></div></article>
+      <article class="film film-three"><div class="film-copy"><div class="film-meta">2024, 15 min</div><h3>One Plus One Makes a Pharaoh's Chocolate Cake</h3><p>Performance, accident, and superstition move together through the streets of Cairo.</p><a class="link" href="#">View film</a></div><div class="film-visual" role="img" aria-label="Egyptian man in profile against the city"></div></article>
+    </section>
+
+    <section class="connections" id="connections"><h2>The work continues beyond the frame.</h2><div class="connection-grid"><p class="connection-intro">Writing and teaching emerge from the same questions as the films.</p><div class="connection"><h3>Research and writing</h3><p>Essays, lectures, publications, and project notes connect ideas directly to individual works.</p><a class="link" href="#">Read more</a></div><div class="connection"><h3>Teaching and workshops</h3><p>Courses and invitations shaped around hybrid cinema, image politics, and collective practice.</p><a class="link" href="#">Explore teaching</a></div></div></section>
+
+    <section class="about" id="about"><div class="portrait" role="img" aria-label="Portrait of an Egyptian filmmaker in profile"></div><div class="about-copy"><p>Marouan Omara is an Egyptian filmmaker and educator whose work crosses documentary, fiction, visual art, and design.</p><div class="resources"><a href="#">Biography</a><a href="#">Selected CV</a><a href="#">Press kit</a><a href="mailto:studio@marouanomara.com">Contact</a></div></div></section>
+  </main>
+  <footer><span>MAROUAN OMARA / مروان عمارة</span><span>Film, research, teaching</span></footer>
+</body>
+</html>

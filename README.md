@@ -1,21 +1,25 @@
-# Marouan Omara Portfolio
+# Marouan Omara Website
 
-Static portfolio website for filmmaker Marouan Omara.
+The active homepage direction is **The Long Take**, a cinematic, film-led website for filmmaker and educator Marouan Omara.
 
-## Preview locally
+## Live website
+
+[ahmedkdali.github.io/marouanomara](https://ahmedkdali.github.io/marouanomara/)
+
+## Project files
+
+- `index.html`: active homepage
+- `assets/`: cinematic prototype imagery
+- `archive/`: rejected design explorations kept for reference
+- `project-brief.md`: project source of truth
+- `project-brief-decisions.md`: confirmed design and content decisions
+- `site-content-inventory.md`: current content inventory
+- `AGENTS.md`: implementation guidance for future AI sessions
+
+## Local preview
 
 ```sh
 python3 -m http.server 4173
 ```
 
-Then open `http://localhost:4173/`.
-
-## Structure
-
-- `index.html` - homepage
-- `films/` - film index and individual project pages
-- `research/` - research and teaching page
-- `curation/` - curation and initiatives page
-- `about/` - bio and resources page
-- `contact/` - contact routes
-- `assets/` - shared content, rendering script, and styles
+Open `http://localhost:4173/`.
