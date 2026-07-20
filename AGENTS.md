@@ -24,9 +24,13 @@ Read these files before making design, content, or structural decisions:
 1. `project-brief.md`
 2. `project-brief-decisions.md`
 3. `site-content-inventory.md`
-4. `index.html`
+4. `design-system.md`
+5. `assets/design-system.css`
+6. `index.html`
 
 The project brief overrides assumptions derived from the current live website. The live site is a content source, not a design or information-architecture reference.
+
+The design system is now extracted from the selected homepage. Use `design-system.md` for rules and rationale, `assets/design-system.css` for production tokens and shared primitives, and `design-system.html` as the visual specimen. Extend those files when a reusable decision is added. Do not create page-local alternatives for an existing system token.
 
 ## Locked design direction
 

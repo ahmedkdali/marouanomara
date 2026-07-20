@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Long Take design system for the Marouan Omara website.">
+  <title>The Long Take Design System</title>
+  <link rel="stylesheet" href="assets/design-system.css">
+  <style>
+    .system-nav { position:fixed; inset:0 0 auto; z-index:var(--mo-layer-nav); height:var(--mo-nav-height); display:grid; grid-template-columns:1fr auto; align-items:center; padding-inline:var(--mo-page-pad); color:var(--mo-text-primary); mix-blend-mode:difference; }
+    .system-nav strong { font-size:13px; letter-spacing:.02em; }
+    .system-nav a { font-size:13px; border-bottom:1px solid currentColor; padding-bottom:3px; }
+    .system-hero { position:relative; min-height:100dvh; padding:calc(var(--mo-nav-height) + var(--mo-page-pad)) var(--mo-page-pad) var(--mo-page-pad); display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; }
+    .system-hero::before { content:""; position:absolute; inset:0; background:url("assets/marouan-cinematic-triptych.png") center/cover no-repeat; opacity:.38; transform:scale(1.03); }
+    .system-hero::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgb(6 11 12 / 82%),rgb(6 11 12 / 20%) 65%),linear-gradient(0deg,rgb(6 11 12 / 70%),transparent 50%); }
+    .system-hero > * { position:relative; z-index:var(--mo-layer-content); }
+    .version { align-self:flex-end; margin:0; color:var(--mo-text-secondary); font-size:12px; }
+    .hero-lockup { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(250px,.6fr); gap:clamp(40px,8vw,140px); align-items:end; }
+    .hero-lockup h1 { margin:0; max-width:8ch; font-size:var(--mo-type-hero); line-height:var(--mo-leading-hero); letter-spacing:var(--mo-tracking-hero); font-weight:var(--mo-font-weight-medium); }
+    .hero-lockup p { margin:0 0 7px; max-width:35ch; color:var(--mo-text-body-dark); font-size:var(--mo-type-intro); line-height:var(--mo-leading-body); }
+    .system-section { padding:var(--mo-section-block) var(--mo-page-pad); border-top:1px solid var(--mo-divider); }
+    .system-section h2 { margin:0; max-width:11ch; font-size:var(--mo-type-display); line-height:var(--mo-leading-display); letter-spacing:var(--mo-tracking-display); font-weight:var(--mo-font-weight-medium); }
+    .section-intro { max-width:38ch; margin:32px 0 80px; color:var(--mo-text-body-dark); font-size:var(--mo-type-body); line-height:var(--mo-leading-body); }
+    .palette { display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr 1fr; min-height:390px; border-top:1px solid var(--mo-divider); border-bottom:1px solid var(--mo-divider); }
+    .swatch { display:flex; flex-direction:column; justify-content:space-between; padding:20px; border-right:1px solid var(--mo-divider); }
+    .swatch:last-child { border-right:0; }
+    .swatch strong { font-size:13px; font-weight:600; }
+    .swatch code { font-family:var(--mo-font-latin); font-size:12px; opacity:.72; }
+    .cinema { background:var(--mo-color-cinema); }.deep{background:var(--mo-color-deep)}.current{background:var(--mo-color-current)}.signal{background:var(--mo-color-signal);color:var(--mo-color-deep)}.reading{background:var(--mo-color-reading);color:var(--mo-color-reading-ink)}
+    .type-specimens { display:grid; gap:0; border-top:1px solid var(--mo-divider); }
+    .type-row { display:grid; grid-template-columns:150px minmax(0,1fr); gap:30px; padding:clamp(30px,5vw,70px) 0; border-bottom:1px solid var(--mo-divider); align-items:start; }
+    .type-label { color:var(--mo-text-secondary); font-size:12px; }
+    .hero-type { max-width:9ch; font-size:clamp(56px,8vw,126px); line-height:.82; letter-spacing:var(--mo-tracking-hero); font-weight:var(--mo-font-weight-medium); }
+    .section-type { max-width:12ch; font-size:var(--mo-type-display); line-height:var(--mo-leading-display); letter-spacing:var(--mo-tracking-display); font-weight:var(--mo-font-weight-medium); }
+    .body-type { max-width:38ch; color:var(--mo-text-body-dark); font-size:var(--mo-type-body); line-height:var(--mo-leading-body); }
+    .arabic-type { font-family:var(--mo-font-arabic); font-size:clamp(50px,8vw,120px); line-height:1; direction:rtl; text-align:right; }
+    .layout-stage { display:grid; grid-template-columns:58% 42%; min-height:760px; margin-top:90px; }
+    .layout-image { position:relative; overflow:hidden; background:url("assets/marouan-cinematic-triptych.png") 0 center / 300% 100% no-repeat; }
+    .layout-image::after { content:"58% image field"; position:absolute; left:var(--mo-page-pad); bottom:var(--mo-page-pad); color:rgb(238 240 233 / 72%); font-size:12px; }
+    .layout-copy { padding:clamp(70px,10vh,120px) var(--mo-page-pad); display:flex; flex-direction:column; justify-content:space-between; background:var(--mo-surface-feature); border-left:1px solid var(--mo-divider); }
+    .layout-copy h3 { margin:20px 0 0; max-width:9ch; font-size:var(--mo-type-display); line-height:var(--mo-leading-display); letter-spacing:var(--mo-tracking-display); font-weight:var(--mo-font-weight-medium); }
+    .layout-copy p { margin:0; max-width:34ch; color:var(--mo-text-body-dark); font-size:var(--mo-type-body); line-height:var(--mo-leading-body); }
+    .components { display:grid; grid-template-columns:1.2fr .8fr; gap:clamp(50px,9vw,160px); margin-top:90px; align-items:start; }
+    .component-block { min-height:360px; display:flex; flex-direction:column; justify-content:space-between; padding-block:30px; border-top:1px solid var(--mo-divider); border-bottom:1px solid var(--mo-divider); }
+    .component-block h3 { margin:0; font-size:13px; }
+    .action-stack { display:flex; flex-direction:column; align-items:flex-start; gap:34px; }
+    .action-stack .muted { color:var(--mo-text-secondary); font-size:12px; letter-spacing:.04em; }
+    .reading-field { background:var(--mo-surface-reading); color:var(--mo-text-on-reading); }
+    .reading-field .section-intro { color:var(--mo-text-muted-on-reading); }
+    .reading-grid { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:clamp(35px,7vw,110px); margin-top:90px; }
+    .reading-grid > p { margin:0; font-size:var(--mo-type-body-large); line-height:1.22; letter-spacing:-.025em; }
+    .reading-grid h3 { margin:0 0 24px; font-size:13px; }
+    .reading-grid ul { margin:0; padding:0; list-style:none; color:var(--mo-text-muted-on-reading); line-height:1.7; }
+    .motion-track { display:grid; grid-template-columns:repeat(5,1fr); gap:1px; margin-top:90px; background:var(--mo-divider); }
+    .motion-step { min-height:260px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; background:var(--mo-surface-page); overflow:hidden; }
+    .motion-step strong { font-size:13px; }.motion-step span { color:var(--mo-text-secondary); font-size:12px; }
+    .motion-line { width:54px; height:2px; background:var(--mo-accent); transform-origin:left; }
+    .motion-step:hover .motion-line { transform:scaleX(2.2); transition:transform var(--duration) var(--mo-ease-out); }
+    .m1{--duration:var(--mo-duration-feedback)}.m2{--duration:var(--mo-duration-ui)}.m3{--duration:var(--mo-duration-reveal)}.m4{--duration:var(--mo-duration-scene)}.m5{--duration:var(--mo-duration-ambient)}
+    .system-footer { min-height:60dvh; padding:var(--mo-page-pad); display:flex; flex-direction:column; justify-content:space-between; border-top:1px solid var(--mo-divider); }
+    .system-footer p { margin:0; font-family:var(--mo-font-arabic); font-size:clamp(56px,12vw,190px); line-height:.85; direction:rtl; text-align:right; letter-spacing:-.06em; }
+    .footer-meta { display:flex; justify-content:space-between; color:var(--mo-text-secondary); font-size:12px; }
+    @media (max-width:800px) {
+      .system-nav { height:var(--mo-nav-height-mobile); }
+      .system-hero { padding-top:calc(var(--mo-nav-height-mobile) + var(--mo-page-pad)); }
+      .hero-lockup { grid-template-columns:1fr; gap:34px; }
+      .version { align-self:flex-start; }
+      .palette { grid-template-columns:1fr 1fr; min-height:auto; }
+      .swatch { min-height:180px; border-bottom:1px solid var(--mo-divider); }
+      .swatch:first-child { grid-column:1/-1; }.swatch:last-child{grid-column:1/-1}
+      .type-row { grid-template-columns:1fr; }
+      .layout-stage { grid-template-columns:1fr; min-height:0; }
+      .layout-image { min-height:62dvh; }
+      .layout-copy { min-height:620px; border-left:0; border-top:1px solid var(--mo-divider); }
+      .components,.reading-grid { grid-template-columns:1fr; }
+      .motion-track { grid-template-columns:1fr; }
+      .motion-step { min-height:170px; }
+      .footer-meta { flex-direction:column; gap:12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="system-nav"><strong>THE LONG TAKE SYSTEM</strong><a href="index.html">View homepage</a></header>
+  <main>
+    <section class="system-hero"><p class="version">Version 1.0, July 2026</p><div class="hero-lockup"><h1>CINEMA WITH RULES.</h1><p>A cinematic editorial system for films, research, teaching, press, biography, and professional access.</p></div></section>
+
+    <section class="system-section"><h2>Projected light, mineral depth.</h2><p class="section-intro">Petrol charcoal holds the cinematic experience. Cyan signals action. One mineral field creates space for sustained reading.</p><div class="palette"><div class="swatch cinema"><strong>Cinema</strong><code>#101718</code></div><div class="swatch deep"><strong>Deep</strong><code>#081011</code></div><div class="swatch current"><strong>Current</strong><code>#16201f</code></div><div class="swatch signal"><strong>Signal</strong><code>#68aeb3</code></div><div class="swatch reading"><strong>Reading</strong><code>#d8ddd8</code></div></div></section>
+
+    <section class="system-section"><h2>Scale follows narrative importance.</h2><p class="section-intro">Identity and films receive the strongest scale. Interface language stays quiet, direct, and legible.</p><div class="type-specimens"><div class="type-row"><span class="type-label">Identity</span><div class="hero-type">MAROUAN OMARA</div></div><div class="type-row"><span class="type-label">Film title</span><div class="section-type">The Missing Planet</div></div><div class="type-row"><span class="type-label">Body</span><div class="body-type">A speculative search for a world that cannot be observed, where landscape, evidence, and imagination begin to overlap.</div></div><div class="type-row"><span class="type-label">Arabic identity</span><div class="arabic-type" lang="ar" dir="rtl">مروان عمارة</div></div></div></section>
+
+    <section class="system-section"><h2>The image field carries continuity.</h2><p class="section-intro">The homepage split is a signature composition. Other pages may use different asymmetries while preserving image dominance and reading order.</p><div class="layout-stage"><div class="layout-image"></div><div class="layout-copy"><div><span class="mo-eyebrow">In development</span><h3>The Missing Planet</h3></div><div><p>One image remains present while chapters change around it. The relationship, not the effect, creates the transition.</p><a class="mo-text-link" href="#components">View action <span aria-hidden="true">→</span></a></div></div></div></section>
+
+    <section class="system-section" id="components"><h2>Interface stays close to the content.</h2><p class="section-intro">Actions, metadata, and navigation use spacing and a single line instead of filled buttons or floating containers.</p><div class="components"><div class="component-block"><h3>Text action</h3><div class="action-stack"><a class="mo-text-link" href="#motion">Enter the project <span aria-hidden="true">→</span></a><a class="mo-text-link" href="#motion">View film <span aria-hidden="true">→</span></a></div></div><div class="component-block"><h3>Metadata</h3><div class="action-stack"><span class="mo-meta">2018&nbsp;&nbsp; 86 min</span><span class="mo-meta">Feature documentary</span><span class="muted">Supporting information never competes with a title.</span></div></div></div></section>
+
+    <section class="system-section reading-field"><h2>One deliberate shift into reading.</h2><p class="section-intro">The lighter field is reserved for connected intellectual and professional depth, not used as alternating decoration.</p><div class="reading-grid"><p>Cinema remains the beginning, while research and teaching reveal how the questions continue.</p><div><h3>Research and writing</h3><ul><li>Essays and publications</li><li>Lectures and project notes</li><li>Related film material</li></ul></div><div><h3>Teaching and workshops</h3><ul><li>Courses and workshops</li><li>Institutional context</li><li>Invitation contact</li></ul></div></div></section>
+
+    <section class="system-section" id="motion"><h2>Motion has a sentence to finish.</h2><p class="section-intro">Each duration belongs to a specific communication job. Hover the lines to compare their response.</p><div class="motion-track"><div class="motion-step m1"><strong>Feedback</strong><div class="motion-line"></div><span>180ms</span></div><div class="motion-step m2"><strong>Interface</strong><div class="motion-line"></div><span>300ms</span></div><div class="motion-step m3"><strong>Reveal</strong><div class="motion-line"></div><span>700ms</span></div><div class="motion-step m4"><strong>Scene</strong><div class="motion-line"></div><span>1100ms</span></div><div class="motion-step m5"><strong>Ambient</strong><div class="motion-line"></div><span>14000ms</span></div></div></section>
+  </main>
+  <footer class="system-footer"><p lang="ar" dir="rtl">مروان عمارة</p><div class="footer-meta"><span>THE LONG TAKE DESIGN SYSTEM</span><span>Film first. Depth connected.</span></div></footer>
+</body>
+</html>

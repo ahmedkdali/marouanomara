@@ -9,6 +9,8 @@ The active homepage direction is **The Long Take**, a cinematic, film-led websit
 ## Project files
 
 - `index.html`: active homepage
+- `design-system.html`: visual design-system specimen
+- `design-system.md`: design-system rules and rationale
 - `assets/`: cinematic prototype imagery
 - `archive/`: rejected design explorations kept for reference
 - `project-brief.md`: project source of truth
