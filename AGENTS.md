@@ -144,3 +144,7 @@ Unless the user requests something else, the next useful steps are:
 ## Change discipline
 
 Preserve unrelated user changes. Do not delete or rewrite archived concepts, briefs, inventories, or legacy files unless explicitly asked. When a decision conflicts with this handoff file, the user's newest explicit instruction wins. Update this file when a major design, content, or implementation decision is locked.
+
+## Git publishing preference
+
+Push approved website updates directly to `main`. Do not create pull requests unless the user explicitly requests one. Continue to stage only files that belong to the requested change, especially when unrelated local work is present.
